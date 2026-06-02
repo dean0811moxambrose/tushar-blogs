@@ -1,0 +1,843 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Tushar Blogs — Explore India Like a Local</title>
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=Inter:wght@300;400;500;600&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet"/>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --black: #0a0a0a;
+      --dark: #111318;
+      --card-bg: #16191f;
+      --border: rgba(255,255,255,0.08);
+      --accent: #ff6b35;
+      --accent2: #ffd166;
+      --accent3: #06d6a0;
+      --text: #f0f0f0;
+      --muted: #7a7f8e;
+      --dim: #2a2d36;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      background: var(--black);
+      color: var(--text);
+      overflow-x: hidden;
+    }
+
+    /* Dot grid background */
+    body::before {
+      content: '';
+      position: fixed; inset: 0;
+      background-image: radial-gradient(rgba(255,107,53,0.07) 1px, transparent 1px);
+      background-size: 32px 32px;
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    /* NAV */
+    nav {
+      position: fixed; top: 0; left: 0; right: 0;
+      z-index: 100;
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 1rem 4rem;
+      background: rgba(10,10,10,0.85);
+      backdrop-filter: blur(16px);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .nav-logo {
+      font-family: 'Syne', sans-serif;
+      font-size: 1.3rem;
+      font-weight: 800;
+      color: var(--text);
+      letter-spacing: -0.03em;
+      display: flex; align-items: center; gap: 0.4rem;
+    }
+
+    .nav-logo span {
+      background: var(--accent);
+      color: white;
+      padding: 0.1rem 0.4rem;
+      border-radius: 4px;
+      font-size: 1.1rem;
+    }
+
+    .nav-links {
+      display: flex; gap: 0.5rem; list-style: none;
+    }
+
+    .nav-links a {
+      text-decoration: none;
+      color: var(--muted);
+      font-size: 0.82rem;
+      font-weight: 500;
+      letter-spacing: 0.04em;
+      padding: 0.45rem 1rem;
+      border-radius: 8px;
+      transition: all 0.2s;
+    }
+    .nav-links a:hover { color: var(--text); background: var(--dim); }
+
+    .nav-cta {
+      background: var(--accent) !important;
+      color: white !important;
+      border-radius: 8px !important;
+    }
+    .nav-cta:hover { opacity: 0.88; background: var(--accent) !important; }
+
+    /* HERO */
+    .hero {
+      min-height: 100vh;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      padding-top: 72px;
+      position: relative;
+      z-index: 1;
+    }
+
+    .hero-left {
+      display: flex; flex-direction: column; justify-content: center;
+      padding: 5rem 3rem 5rem 5rem;
+      animation: fadeUp 0.8s ease both;
+    }
+
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(24px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .hero-badge {
+      display: inline-flex; align-items: center; gap: 0.5rem;
+      background: var(--dim);
+      border: 1px solid var(--border);
+      border-radius: 100px;
+      padding: 0.35rem 0.9rem;
+      font-size: 0.72rem;
+      font-family: 'Space Mono', monospace;
+      color: var(--accent);
+      letter-spacing: 0.06em;
+      margin-bottom: 2rem;
+      width: fit-content;
+    }
+
+    .badge-dot {
+      width: 6px; height: 6px;
+      border-radius: 50%;
+      background: var(--accent3);
+      animation: pulse 2s ease infinite;
+    }
+
+    @keyframes pulse {
+      0%, 100% { opacity: 1; transform: scale(1); }
+      50% { opacity: 0.5; transform: scale(0.8); }
+    }
+
+    .hero h1 {
+      font-family: 'Syne', sans-serif;
+      font-size: clamp(2.8rem, 4.5vw, 4.5rem);
+      font-weight: 800;
+      line-height: 1.05;
+      letter-spacing: -0.04em;
+      margin-bottom: 1.5rem;
+    }
+
+    .hero h1 .line-accent { color: var(--accent); }
+    .hero h1 .line-dim { color: var(--muted); font-weight: 400; }
+
+    .hero-desc {
+      font-size: 1rem;
+      line-height: 1.75;
+      color: var(--muted);
+      max-width: 400px;
+      margin-bottom: 2.5rem;
+    }
+
+    .hero-actions { display: flex; gap: 1rem; align-items: center; }
+
+    .btn-primary {
+      background: var(--accent);
+      color: white; border: none; cursor: pointer;
+      padding: 0.8rem 1.8rem;
+      border-radius: 10px;
+      font-family: 'Inter', sans-serif;
+      font-size: 0.88rem; font-weight: 600;
+      transition: all 0.2s;
+      text-decoration: none;
+      display: inline-flex; align-items: center; gap: 0.4rem;
+    }
+    .btn-primary:hover { opacity: 0.88; transform: translateY(-2px); }
+
+    .btn-ghost {
+      color: var(--muted);
+      font-size: 0.88rem; font-weight: 500;
+      display: flex; align-items: center; gap: 0.4rem;
+      cursor: pointer; text-decoration: none;
+      border: 1px solid var(--border);
+      padding: 0.8rem 1.5rem;
+      border-radius: 10px;
+      transition: all 0.2s;
+    }
+    .btn-ghost:hover { color: var(--text); border-color: var(--muted); }
+
+    .hero-stats {
+      display: flex; gap: 2rem; margin-top: 3rem;
+      padding-top: 2rem;
+      border-top: 1px solid var(--border);
+    }
+
+    .stat-item { }
+    .stat-num {
+      font-family: 'Syne', sans-serif;
+      font-size: 1.6rem; font-weight: 800;
+      color: var(--text);
+    }
+    .stat-label { font-size: 0.75rem; color: var(--muted); margin-top: 0.2rem; }
+
+    /* HERO RIGHT - APP MOCKUP */
+    .hero-right {
+      display: flex; align-items: center; justify-content: center;
+      padding: 4rem 4rem 4rem 2rem;
+      animation: fadeUp 0.8s 0.15s ease both;
+      position: relative;
+    }
+
+    .app-mockup {
+      width: 300px;
+      background: var(--card-bg);
+      border-radius: 28px;
+      border: 1px solid var(--border);
+      overflow: hidden;
+      box-shadow: 0 40px 80px rgba(0,0,0,0.6), 0 0 0 1px rgba(255,255,255,0.04);
+      position: relative;
+      z-index: 2;
+    }
+
+    .mockup-top {
+      display: none;
+    }
+
+    .mockup-title {
+      font-family: 'Syne', sans-serif;
+      font-size: 0.7rem; font-weight: 700;
+      letter-spacing: 0.1em;
+      color: rgba(255,255,255,0.7);
+      text-transform: uppercase;
+      margin-bottom: 0.3rem;
+    }
+
+    .mockup-place {
+      font-family: 'Syne', sans-serif;
+      font-size: 1.4rem; font-weight: 800;
+      color: white;
+    }
+
+    .mockup-body { padding: 1.2rem; }
+
+    .mockup-row {
+      display: flex; gap: 0.7rem; margin-bottom: 0.7rem;
+    }
+
+    .mockup-card {
+      flex: 1;
+      background: var(--dim);
+      border-radius: 12px;
+      padding: 0.9rem 0.7rem;
+      font-size: 0.7rem;
+      color: var(--muted);
+      border: 1px solid var(--border);
+    }
+
+    .mockup-card-icon { font-size: 1.2rem; margin-bottom: 0.3rem; }
+    .mockup-card-label { color: var(--text); font-weight: 600; font-size: 0.72rem; margin-bottom: 0.1rem; }
+
+    .mockup-list-item {
+      display: flex; align-items: center; gap: 0.7rem;
+      padding: 0.6rem 0;
+      border-bottom: 1px solid var(--border);
+      font-size: 0.72rem;
+    }
+    .mockup-list-item:last-child { border: none; }
+    .mockup-list-dot { width: 8px; height: 8px; border-radius: 50%; background: var(--accent); flex-shrink: 0; }
+    .mockup-list-text { color: var(--text); font-weight: 500; }
+    .mockup-list-sub { color: var(--muted); font-size: 0.65rem; }
+
+    .app-glow {
+      position: absolute;
+      width: 300px; height: 300px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(255,107,53,0.2) 0%, transparent 70%);
+      top: 50%; left: 50%;
+      transform: translate(-50%, -50%);
+      pointer-events: none;
+    }
+
+    .floating-chip {
+      position: absolute;
+      background: var(--card-bg);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 0.7rem 1rem;
+      font-size: 0.72rem;
+      color: var(--text);
+      font-weight: 500;
+      display: flex; align-items: center; gap: 0.5rem;
+      box-shadow: 0 8px 24px rgba(0,0,0,0.4);
+      animation: floatChip 4s ease-in-out infinite;
+    }
+
+    @keyframes floatChip {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-8px); }
+    }
+
+    .chip-1 { top: 20%; right: -2rem; animation-delay: 0s; }
+    .chip-2 { bottom: 22%; left: -3rem; animation-delay: 1.5s; }
+    .chip-icon { font-size: 1rem; }
+
+    /* STATES SECTION */
+    .states-section {
+      position: relative; z-index: 1;
+      padding: 6rem 5rem;
+    }
+
+    .section-label {
+      font-family: 'Space Mono', monospace;
+      font-size: 0.7rem;
+      letter-spacing: 0.15em;
+      color: var(--accent);
+      text-transform: uppercase;
+      margin-bottom: 0.8rem;
+      display: flex; align-items: center; gap: 0.5rem;
+    }
+    .section-label::before { content: '//'; opacity: 0.5; }
+
+    .section-title {
+      font-family: 'Syne', sans-serif;
+      font-size: clamp(1.8rem, 3vw, 2.6rem);
+      font-weight: 800;
+      letter-spacing: -0.03em;
+      color: var(--text);
+      margin-bottom: 0.5rem;
+    }
+
+    .section-sub {
+      font-size: 0.9rem; color: var(--muted); margin-bottom: 3rem;
+    }
+
+    .states-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 1rem;
+    }
+
+    .state-card {
+      background: var(--card-bg);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      overflow: hidden;
+      cursor: pointer;
+      transition: all 0.25s;
+      position: relative;
+    }
+
+    .state-card:hover {
+      border-color: var(--accent);
+      transform: translateY(-4px);
+      box-shadow: 0 12px 32px rgba(255,107,53,0.15);
+    }
+
+    .state-card-top {
+      padding: 1.5rem 1.5rem 1rem;
+      position: relative;
+    }
+
+    .state-emoji { font-size: 2.2rem; margin-bottom: 0.8rem; display: block; }
+
+    .state-name {
+      font-family: 'Syne', sans-serif;
+      font-size: 1rem; font-weight: 700;
+      color: var(--text);
+      margin-bottom: 0.3rem;
+    }
+
+    .state-region {
+      font-size: 0.72rem;
+      color: var(--muted);
+      font-family: 'Space Mono', monospace;
+      letter-spacing: 0.05em;
+    }
+
+    .state-card-bottom {
+      padding: 0.8rem 1.5rem 1.2rem;
+      border-top: 1px solid var(--border);
+      display: flex; align-items: center; justify-content: space-between;
+    }
+
+    .state-tag {
+      font-size: 0.68rem;
+      font-weight: 600;
+      padding: 0.25rem 0.6rem;
+      border-radius: 6px;
+    }
+
+    .tag-orange { background: rgba(255,107,53,0.15); color: var(--accent); }
+    .tag-green { background: rgba(6,214,160,0.12); color: var(--accent3); }
+    .tag-yellow { background: rgba(255,209,102,0.12); color: var(--accent2); }
+
+    .state-arrow {
+      font-size: 0.8rem; color: var(--muted);
+      transition: transform 0.2s, color 0.2s;
+    }
+    .state-card:hover .state-arrow { transform: translateX(4px); color: var(--accent); }
+
+    /* FEATURED POST */
+    .featured-section {
+      padding: 0 5rem 6rem;
+      position: relative; z-index: 1;
+    }
+
+    .featured-label {
+      font-family: 'Space Mono', monospace;
+      font-size: 0.7rem; letter-spacing: 0.15em;
+      color: var(--accent); text-transform: uppercase;
+      display: flex; align-items: center; gap: 0.5rem;
+      margin-bottom: 1.5rem;
+    }
+    .featured-label::before { content: '//'; opacity: 0.5; }
+
+    .featured-post {
+      background: var(--card-bg);
+      border: 1px solid var(--border);
+      border-radius: 24px;
+      overflow: hidden;
+      display: grid;
+      grid-template-columns: 1.2fr 1fr;
+      min-height: 380px;
+    }
+
+    .featured-left {
+      padding: 3.5rem;
+      display: flex; flex-direction: column; justify-content: center;
+    }
+
+    .post-category {
+      display: inline-flex; align-items: center; gap: 0.4rem;
+      font-size: 0.7rem; font-weight: 600; letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--accent);
+      background: rgba(255,107,53,0.12);
+      border: 1px solid rgba(255,107,53,0.2);
+      padding: 0.3rem 0.7rem;
+      border-radius: 6px;
+      margin-bottom: 1.2rem;
+      width: fit-content;
+    }
+
+    .featured-left h2 {
+      font-family: 'Syne', sans-serif;
+      font-size: 1.8rem; font-weight: 800;
+      letter-spacing: -0.03em;
+      line-height: 1.2;
+      margin-bottom: 1rem;
+    }
+
+    .featured-left h2 em { color: var(--accent); font-style: normal; }
+
+    .featured-excerpt {
+      font-size: 0.9rem; line-height: 1.75;
+      color: var(--muted); margin-bottom: 2rem;
+    }
+
+    .featured-meta {
+      display: flex; align-items: center; gap: 1rem;
+    }
+
+    .author-avatar {
+      width: 38px; height: 38px;
+      border-radius: 10px;
+      background: linear-gradient(135deg, var(--accent), #ff9a5c);
+      display: flex; align-items: center; justify-content: center;
+      font-size: 1.1rem;
+      flex-shrink: 0;
+    }
+
+    .author-info { font-size: 0.78rem; color: var(--muted); }
+    .author-info strong { display: block; color: var(--text); font-size: 0.85rem; margin-bottom: 0.1rem; }
+
+    .read-btn {
+      margin-left: auto;
+      background: transparent;
+      color: var(--accent);
+      border: 1px solid rgba(255,107,53,0.3);
+      cursor: pointer;
+      padding: 0.6rem 1.2rem;
+      border-radius: 8px;
+      font-size: 0.82rem; font-weight: 600;
+      transition: all 0.2s;
+      white-space: nowrap;
+    }
+    .read-btn:hover { background: var(--accent); color: white; }
+
+    .featured-right {
+      background: linear-gradient(135deg, #1a1a2e 0%, #16213e 50%, #0f3460 100%);
+      display: flex; align-items: center; justify-content: center;
+      font-size: 6rem;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .featured-right::before {
+      content: '';
+      position: absolute; inset: 0;
+      background: radial-gradient(circle at 70% 30%, rgba(255,107,53,0.2) 0%, transparent 60%);
+    }
+
+    .featured-overlay-text {
+      position: absolute;
+      bottom: 1.5rem; left: 1.5rem;
+      font-family: 'Space Mono', monospace;
+      font-size: 0.65rem;
+      color: rgba(255,255,255,0.3);
+      line-height: 1.8;
+    }
+
+    /* TOPICS */
+    .topics-section {
+      padding: 6rem 5rem;
+      background: var(--dark);
+      position: relative; z-index: 1;
+    }
+
+    .topics-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1rem;
+      margin-top: 3rem;
+    }
+
+    .topic-card {
+      background: var(--card-bg);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 1.8rem;
+      cursor: pointer;
+      transition: all 0.25s;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .topic-card:hover {
+      border-color: rgba(255,107,53,0.3);
+      transform: translateY(-4px);
+      box-shadow: 0 12px 32px rgba(0,0,0,0.3);
+    }
+
+    .topic-card::before {
+      content: '';
+      position: absolute; top: 0; left: 0; right: 0;
+      height: 2px;
+      background: linear-gradient(90deg, var(--accent), transparent);
+      opacity: 0;
+      transition: opacity 0.25s;
+    }
+    .topic-card:hover::before { opacity: 1; }
+
+    .topic-icon { font-size: 2rem; margin-bottom: 1rem; display: block; }
+
+    .topic-name {
+      font-family: 'Syne', sans-serif;
+      font-size: 1rem; font-weight: 700;
+      color: var(--text); margin-bottom: 0.5rem;
+    }
+
+    .topic-desc {
+      font-size: 0.82rem; line-height: 1.65;
+      color: var(--muted); margin-bottom: 1rem;
+    }
+
+    .topic-earning {
+      font-size: 0.7rem; font-weight: 600;
+      color: var(--accent3);
+      font-family: 'Space Mono', monospace;
+    }
+
+    /* NEWSLETTER */
+    .newsletter {
+      padding: 6rem 5rem;
+      position: relative; z-index: 1;
+      text-align: center;
+    }
+
+    .newsletter-inner {
+      max-width: 520px; margin: 0 auto;
+      background: var(--card-bg);
+      border: 1px solid var(--border);
+      border-radius: 24px;
+      padding: 3.5rem;
+    }
+
+    .nl-icon { font-size: 2.5rem; margin-bottom: 1rem; display: block; }
+
+    .newsletter h2 {
+      font-family: 'Syne', sans-serif;
+      font-size: 1.8rem; font-weight: 800;
+      letter-spacing: -0.03em;
+      margin-bottom: 0.8rem;
+    }
+
+    .newsletter h2 em { color: var(--accent); font-style: normal; }
+
+    .newsletter p {
+      font-size: 0.88rem; color: var(--muted);
+      line-height: 1.7; margin-bottom: 2rem;
+    }
+
+    .nl-form {
+      display: flex; gap: 0.7rem;
+      background: var(--dim);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 0.4rem 0.4rem 0.4rem 1rem;
+    }
+
+    .nl-input {
+      flex: 1; border: none; outline: none;
+      background: transparent;
+      font-size: 0.88rem; color: var(--text);
+      font-family: 'Inter', sans-serif;
+    }
+    .nl-input::placeholder { color: var(--muted); }
+
+    .nl-btn {
+      background: var(--accent); color: white;
+      border: none; cursor: pointer;
+      padding: 0.7rem 1.3rem;
+      border-radius: 8px;
+      font-size: 0.84rem; font-weight: 600;
+      font-family: 'Inter', sans-serif;
+      transition: opacity 0.2s;
+      white-space: nowrap;
+    }
+    .nl-btn:hover { opacity: 0.88; }
+
+    /* FOOTER */
+    footer {
+      background: var(--dark);
+      border-top: 1px solid var(--border);
+      padding: 2.5rem 5rem;
+      display: flex; align-items: center; justify-content: space-between;
+      position: relative; z-index: 1;
+    }
+
+    .footer-logo {
+      font-family: 'Syne', sans-serif;
+      font-size: 1.1rem; font-weight: 800;
+      color: var(--text);
+      display: flex; align-items: center; gap: 0.3rem;
+    }
+
+    .footer-logo span {
+      background: var(--accent); color: white;
+      padding: 0.05rem 0.35rem; border-radius: 4px; font-size: 0.95rem;
+    }
+
+    .footer-links {
+      display: flex; gap: 2rem; list-style: none;
+    }
+
+    .footer-links a {
+      color: var(--muted); text-decoration: none;
+      font-size: 0.82rem; transition: color 0.2s;
+    }
+    .footer-links a:hover { color: var(--accent); }
+
+    .footer-copy { font-size: 0.75rem; color: var(--muted); }
+
+    /* SCROLL REVEAL */
+    .reveal {
+      opacity: 0; transform: translateY(20px);
+      transition: opacity 0.6s ease, transform 0.6s ease;
+    }
+    .reveal.visible { opacity: 1; transform: translateY(0); }
+  </style>
+</head>
+<body>
+
+  <!-- NAV -->
+  <nav>
+    <div class="nav-logo"><span>T</span> Tushar Blogs</div>
+    <ul class="nav-links">
+      <li><a href="#">Travel</a></li>
+      <li><a href="#">Lifestyle</a></li>
+      <li><a href="#">Food</a></li>
+      <li><a href="#">States</a></li>
+      <li><a href="#" class="nav-cta">Subscribe</a></li>
+    </ul>
+  </nav>
+
+  <!-- HERO -->
+  <section class="hero">
+    <div class="hero-left">
+      <div class="hero-badge">
+        <div class="badge-dot"></div>
+        Exploring India · Updated Weekly
+      </div>
+      <h1>
+        Discover <span class="line-accent">India's</span><br/>
+        Local<br/>
+        <span class="line-dim">Cities</span>
+      </h1>
+      <p class="hero-desc">Real travel stories, hidden gems, and local experiences from every corner of India — written for men who travel with purpose.</p>
+      <div class="hero-actions">
+        <a href="#states" class="btn-primary">Explore States →</a>
+        <a href="#" class="btn-ghost">About Tushar</a>
+      </div>
+      <div class="hero-stats">
+        <div class="stat-item">
+          <div class="stat-num">28+</div>
+          <div class="stat-label">States Covered</div>
+        </div>
+        <div class="stat-item">
+          <div class="stat-num">150+</div>
+          <div class="stat-label">Local Guides</div>
+        </div>
+        <div class="stat-item">
+          <div class="stat-num">40K</div>
+          <div class="stat-label">Monthly Readers</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="hero-right">
+      <div class="app-glow"></div>
+
+
+
+      <div class="app-mockup">
+        <div class="mockup-body">
+
+
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- STATES -->
+  <section class="states-section" id="states">
+    <div class="reveal">
+      <div class="section-label">Explore by State</div>
+      <h2 class="section-title">Himachal Pradesh 🏔️</h2>
+      <p class="section-sub">In-depth city & town guides written from the ground — not copied from Google.</p>
+    </div>
+
+    <div class="states-grid" style="grid-template-columns: repeat(1, 320px);">
+      <div class="state-card reveal">
+        <div class="state-card-top">
+          <span class="state-emoji">🏔️</span>
+          <div class="state-name">Himachal Pradesh</div>
+          <div class="state-region">NORTH INDIA</div>
+        </div>
+        <div class="state-card-bottom">
+          <span class="state-tag tag-green">Mountains + Treks</span>
+          <span class="state-arrow">→</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- TOPICS -->
+  <section class="topics-section">
+    <div class="reveal">
+      <div class="section-label">Content Categories</div>
+      <h2 class="section-title">What You'll Find Here</h2>
+      <p class="section-sub">Brutally honest. Local-first. No tourist traps.</p>
+    </div>
+
+    <div class="topics-grid">
+      <div class="topic-card reveal">
+        <span class="topic-icon">🗺️</span>
+        <div class="topic-name">State Deep Dives</div>
+        <p class="topic-desc">Full guides for each Indian state — hidden routes, local food, best season, real costs, and insider tips from locals.</p>
+        <div class="topic-earning">↑ High search traffic</div>
+      </div>
+      <div class="topic-card reveal">
+        <span class="topic-icon">🍛</span>
+        <div class="topic-name">Local Food Trails</div>
+        <p class="topic-desc">Dhaba reviews, street food spotlights, and regional dish guides. From Rajasthani dal baati to Kerala sadya.</p>
+        <div class="topic-earning">↑ Brand deal friendly</div>
+      </div>
+      <div class="topic-card reveal">
+        <span class="topic-icon">🏕️</span>
+        <div class="topic-name">Men's Adventure</div>
+        <p class="topic-desc">Solo road trips, trekking gear guides, camping spots, and adventure travel written for men who travel light and live bold.</p>
+        <div class="topic-earning">↑ Affiliate gear sales</div>
+      </div>
+      <div class="topic-card reveal">
+        <span class="topic-icon">💰</span>
+        <div class="topic-name">Budget Breakdowns</div>
+        <p class="topic-desc">Exact cost breakdowns — daily budget, transport, stays, food — for each state. No fluff, just real numbers.</p>
+        <div class="topic-earning">↑ High reader trust</div>
+      </div>
+      <div class="topic-card reveal">
+        <span class="topic-icon">🏛️</span>
+        <div class="topic-name">History & Culture</div>
+        <p class="topic-desc">Forts, temples, festivals, and traditions you actually need to know to understand the place you're visiting.</p>
+        <div class="topic-earning">↑ Educational content</div>
+      </div>
+      <div class="topic-card reveal">
+        <span class="topic-icon">📸</span>
+        <div class="topic-name">Photo Journals</div>
+        <p class="topic-desc">Visual stories from lesser-known corners of India. No stock photos — every shot from Tushar's own travels.</p>
+        <div class="topic-earning">↑ Social shareability</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- NEWSLETTER -->
+  <section class="newsletter">
+    <div class="newsletter-inner reveal">
+      <span class="nl-icon">📬</span>
+      <h2>Never Miss a <em>New State</em></h2>
+      <p>Weekly drops — new state guide, a local food pick, and one travel hack. No spam, ever. Unsubscribe anytime.</p>
+      <div class="nl-form">
+        <input class="nl-input" type="email" placeholder="your@email.com" />
+        <button class="nl-btn">Join Free →</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer>
+    <div class="footer-logo"><span>T</span> Tushar Blogs</div>
+    <ul class="footer-links">
+      <li><a href="#">About</a></li>
+      <li><a href="#">Work With Me</a></li>
+      <li><a href="#">Privacy</a></li>
+      <li><a href="#">Contact</a></li>
+    </ul>
+    <div class="footer-copy">© 2025 Tushar Blogs. All rights reserved.</div>
+  </footer>
+
+  <script>
+    const reveals = document.querySelectorAll('.reveal');
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) entry.target.classList.add('visible');
+      });
+    }, { threshold: 0.08 });
+    reveals.forEach(el => observer.observe(el));
+
+    document.querySelectorAll('.states-grid, .topics-grid').forEach(grid => {
+      [...grid.children].forEach((child, i) => {
+        child.style.transitionDelay = `${i * 0.08}s`;
+      });
+    });
+  </script>
+</body>
+</html>
